@@ -107,19 +107,82 @@ function drawOmikuji() {
     return null;
 }
 
-document.getElementById("draw-btn").addEventListener("click", () => {
+const drawBtn = document.getElementById("draw-btn");
+const resultDiv = document.getElementById("result");
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+drawBtn.addEventListener("click", () => {
     const result = drawOmikuji();
     if (!result) return;
 
-    const resultDiv = document.getElementById("result");
+    // 結果表示
     resultDiv.innerHTML = `<h2 style="color:${result.fortune==='大吉'?'red':'black'}">${result.fortune}</h2>
                            <p>${result.message}</p>
                            <p>ラッキーアイテム: ${result.item}</p>`;
 
+    resultDiv.style.opacity = "0";
+    resultDiv.style.transform = "scale(0)";
+    setTimeout(() => {
+        resultDiv.style.opacity = "1";
+        resultDiv.style.transform = "scale(1.2)";
+        setTimeout(()=>{ resultDiv.style.transform = "scale(1)"; },200);
+    },50);
+
+    // 背景色変更
     document.body.style.backgroundColor = result.bg || "white";
 
+    // サウンド
     if(result.sound){
         const audio = new Audio('assets/daikichi.mp3');
         audio.play();
     }
+
+    // 花火
+    launchFireworks();
+});
+
+// ===== 花火アニメーション =====
+function launchFireworks() {
+    const particles = [];
+    const count = 50;
+
+    for(let i=0;i<count;i++){
+        particles.push({
+            x: canvas.width/2 + Math.random()*100-50,
+            y: canvas.height/2 + Math.random()*50-25,
+            vx: (Math.random()-0.5)*8,
+            vy: (Math.random()-0.5)*8,
+            alpha:1,
+            color:`hsl(${Math.random()*360},100%,50%)`
+        });
+    }
+
+    let anim = setInterval(()=>{
+        ctx.fillStyle = "rgba(0,0,0,0.1)";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+
+        particles.forEach((p)=>{
+            p.x += p.vx;
+            p.y += p.vy;
+            p.alpha -= 0.02;
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = Math.max(p.alpha,0);
+            ctx.beginPath();
+            ctx.arc(p.x,p.y,5,0,Math.PI*2);
+            ctx.fill();
+        });
+
+        if(particles.every(p=>p.alpha<=0)){
+            clearInterval(anim);
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+        }
+    },30);
+}
+
+window.addEventListener("resize",()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
 });
