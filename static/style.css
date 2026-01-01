@@ -1,0 +1,110 @@
+/* 全体リセットっぽい */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #fff;
+}
+
+/* レイアウト */
+header {
+    padding: 20px 10px;
+}
+
+main {
+    padding: 10px 16px 40px;
+}
+
+/* タイトル */
+h1 {
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+/* 結果表示 */
+h2 {
+    font-size: 2.4rem;
+    margin: 20px 0 10px;
+}
+
+p {
+    font-size: 1.1rem;
+    margin: 8px 0;
+}
+
+/* ボタン */
+button {
+    width: 100%;
+    max-width: 320px;
+    font-size: 1.2rem;
+    padding: 14px 0;
+    margin: 20px auto;
+    border: none;
+    border-radius: 12px;
+    background-color: #333;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* 大吉 金背景 */
+.daikichi-bg {
+    background: linear-gradient(
+        120deg,
+        #fff3a0,
+        gold,
+        #ffe066,
+        gold
+    );
+    background-size: 400% 400%;
+    animation: goldMove 6s ease infinite;
+    position: relative;
+}
+
+/* 背景アニメ */
+@keyframes goldMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* キラキラ */
+.daikichi-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,0.8) 2px, transparent 3px);
+    background-size: 50px 50px;
+    animation: sparkle 10s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes sparkle {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-150px, -150px); }
+}
+
+/* ===== PC向け微調整 ===== */
+@media (min-width: 768px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    h2 {
+        font-size: 3rem;
+    }
+
+    button {
+        font-size: 1.3rem;
+    }
+}

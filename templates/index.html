@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}
+おみくじ
+{% endblock %}
+
+{% block body_class %}
+{% if result and result.fortune == '大吉' %}daikichi-bg{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<form method="post">
+    <button type="submit">おみくじを引く</button>
+</form>
+
+{% if result %}
+    <hr>
+
+    {% if result.fortune == "大吉" %}
+        <h2 style="color: red;">{{ result.fortune }}</h2>
+    {% else %}
+        <h2>{{ result.fortune }}</h2>
+    {% endif %}
+
+    <p>{{ result.message }}</p>
+    <p><strong>ラッキーアイテム：</strong>{{ result.item }}</p>
+
+    {% if result.sound %}
+        <audio autoplay>
+            <source src="{{ url_for('static', filename='kirakira.mp3') }}" type="audio/mpeg">
+        </audio>
+    {% endif %}
+{% endif %}
+
+{% endblock %}
