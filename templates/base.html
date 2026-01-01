@@ -6,6 +6,9 @@
     <title>{% block title %}おみくじ{% endblock %}</title>
     <!-- 共通CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <audio controls>
+      <source src="{{ url_for('static', filename='daikichi.mp3') }}" type="audio/mpeg">
+    </audio>
 </head>
 
 <body class="{% block body_class %}{% endblock %}">
